@@ -7,6 +7,7 @@ const turf = require('@turf/turf');
 require('dotenv').config();
 
 const app = express();
+app.disable('x-powered-by');
 const server = http.createServer(app);
 const { Server } = require('socket.io');
 const io = new Server(server, {
@@ -24,9 +25,6 @@ const apiKey = process.env.GOOGLE_MAPS_API_KEY;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'templates'));
 
-app.use('/bootstrap/css', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/css')));
-app.use('/bootstrap/js', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/js')));
-app.use('/jquery', express.static(path.join(__dirname, 'node_modules/jquery/dist')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/favicon.ico', (req, res) => res.status(204));
